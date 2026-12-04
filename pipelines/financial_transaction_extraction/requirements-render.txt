@@ -1,0 +1,12 @@
+# Runtime dependencies for the Render deployment (kept minimal on purpose).
+# The full requirements.txt pins many packages that only the optional LLM categorizer needs (anthropic, httpx...);
+# ENABLE_LLM_CATEGORIZER and ENABLE_ML_CATEGORIZER are off, so they are not installed here.
+fastapi>=0.110
+uvicorn>=0.29
+python-multipart>=0.0.9
+pymongo>=4.6
+numpy>=1.26
+pillow>=10.0
+pytesseract>=0.3.10
+pdfplumber>=0.11
+pypdfium2>=4.30

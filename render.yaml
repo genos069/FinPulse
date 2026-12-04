@@ -1,0 +1,18 @@
+# Render Blueprint for Phase 1 (Python extraction service). Phase 2 will add the Spring Boot service here.
+services:
+  - type: web
+    name: finpulse-ml
+    runtime: docker
+    rootDir: pipelines/financial_transaction_extraction
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: MONGODB_URI
+        sync: false            # you paste this in the Render dashboard; never commit it
+      - key: MONGODB_DATABASE
+        value: finpulse
+      - key: GRIDFS_BUCKET
+        value: fs
+      - key: RUN_WORKER
+        value: "true"
