@@ -1,0 +1,12 @@
+target/
+.git/
+.env
+.env.*
+*.env
+.mvn/
+mvnw
+mvnw.cmd
+HELP.md
+README.md
+AGENTS.md
+scripts/
