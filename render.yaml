@@ -1,4 +1,7 @@
-# Render Blueprint for Phase 1 (Python extraction service). Phase 2 will add the Spring Boot service here.
+# Render Blueprint: Python extraction service (Phase 1) + Spring Boot backend (Phase 2).
+# Spring Boot and the Python worker do NOT call each other over HTTP: they share one MongoDB
+# (processing_jobs collection + GridFS). Both services therefore need the SAME MONGODB_URI,
+# MONGODB_DATABASE and GRIDFS_BUCKET.
 services:
   - type: web
     name: finpulse-ml
@@ -9,10 +12,33 @@ services:
     healthCheckPath: /health
     envVars:
       - key: MONGODB_URI
-        sync: false            # you paste this in the Render dashboard; never commit it
+        sync: false            # paste in the Render dashboard; never commit it
       - key: MONGODB_DATABASE
         value: finpulse
       - key: GRIDFS_BUCKET
         value: fs
       - key: RUN_WORKER
         value: "true"
+
+  - type: web
+    name: finpulse-api
+    runtime: docker
+    rootDir: server
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: MONGODB_URI
+        sync: false            # same value as finpulse-ml
+      - key: MONGODB_DATABASE
+        value: finpulse
+      - key: GRIDFS_BUCKET
+        value: fs
+      - key: JWT_SECRET
+        generateValue: true    # Render generates a random secret; never commit one
+      - key: JWT_EXPIRATION_MS
+        value: "86400000"
+      - key: CORS_ALLOWED_ORIGINS
+        value: http://localhost:8081,http://localhost:19006
+      - key: GEMINI_API_KEY    # only for voice expenses; optional
+        sync: false
