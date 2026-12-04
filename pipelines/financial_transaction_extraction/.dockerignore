@@ -1,0 +1,17 @@
+.env
+.env.*
+*.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+tests/
+samples/
+uploads/
+output/
+mode/
+categorization/data/
+evaluation/
+scripts/
+debug_*.py
